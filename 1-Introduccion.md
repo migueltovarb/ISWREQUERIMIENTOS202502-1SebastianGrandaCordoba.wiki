@@ -22,9 +22,8 @@ Cada requerimiento funcional se clasifica según su nivel de prioridad:
 - **Baja:** Requerimiento deseable que puede implementarse en versiones posteriores sin afectar la funcionalidad principal.
 
 **Identificadores de Requerimientos:**
-- **RF-XX:** Requerimiento Funcional (donde XX es el número secuencial)
-- **RNF-XX:** Requerimiento No Funcional (donde XX es el número secuencial)
-- **REQ-XX:** Requerimiento específico dentro de una característica del sistema
+- **RF-XX:** Requerimiento Funcional (donde XX es el número secuencial del 01 al 27)
+- **RNF-XX:** Requerimiento No Funcional (donde XX es el número secuencial del 01 al 30)
 
 ## 1.3. Audiencia y Sugerencias de Lectura
 
@@ -48,6 +47,26 @@ Se recomienda leer las secciones 1.4 (Alcance del Producto) y 2 (Descripción Ge
 ## 1.4. Alcance del Producto
 
 El **Sistema de Registro y Seguimiento de Reclamos** es una plataforma web diseñada para gestionar el ciclo de vida completo de los reclamos presentados por clientes o usuarios de una organización. El sistema abarca desde el registro inicial del reclamo hasta su resolución final, proporcionando transparencia, trazabilidad y eficiencia en todo el proceso.
+
+**Cobertura Funcional:**
+
+El sistema implementa **27 requerimientos funcionales** organizados en **7 módulos principales**:
+
+1. **Registro de Reclamos** (6 requerimientos): Permite a los usuarios registrar reclamos de forma identificada o anónima, adjuntar evidencias y recibir confirmación.
+
+2. **Seguimiento de Reclamos** (4 requerimientos): Proporciona herramientas para consultar y monitorear el estado de los reclamos mediante panel autenticado o consulta pública.
+
+3. **Validación y Gestión de Reclamos** (5 requerimientos): Permite a los agentes validar, aprobar, rechazar, asignar y actualizar el estado de los reclamos.
+
+4. **Gestión de Usuarios** (4 requerimientos): Facilita la administración de cuentas de usuario con diferentes roles y permisos.
+
+5. **Notificaciones** (3 requerimientos): Mantiene a los usuarios informados mediante notificaciones por correo electrónico y alertas internas.
+
+6. **Reportes y Estadísticas** (4 requerimientos): Genera reportes administrativos, métricas en tiempo real y permite exportar datos.
+
+7. **Trazabilidad y Auditoría** (1 requerimiento): Registra un historial completo de todas las acciones realizadas sobre cada reclamo.
+
+Adicionalmente, el sistema cumple con **30 requerimientos no funcionales** que abarcan aspectos de rendimiento, seguridad, usabilidad, cumplimiento normativo y mantenimiento.
 
 **Objetivos Principales:**
 
@@ -98,4 +117,4 @@ Este documento se basa en los siguientes estándares, normativas y documentos de
 
 ---
 
-**[⬅️ Volver al Índice](Home )** | **[Siguiente: 2. Descripción General ➡️](2-Descripcion-General)**
+**[⬅️ Volver al Índice](Home)** | **[Siguiente: 2. Descripción General ➡️](2-Descripcion-General)**
