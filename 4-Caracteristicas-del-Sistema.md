@@ -1,396 +1,614 @@
 # 4. Características del Sistema (Requerimientos Funcionales)
 
-Esta sección describe las características funcionales del sistema, organizadas por áreas de funcionalidad. Cada característica incluye una descripción detallada, su prioridad, y los requerimientos específicos que la componen. Las historias de usuario completas, criterios de aceptación y wireframes correspondientes se encuentran documentados en los Issues de GitHub vinculados en cada sección.
+Esta sección describe las características funcionales del Sistema de Registro y Seguimiento de Reclamos. Los requerimientos están organizados en 7 módulos principales, cada uno representando un área funcional del sistema.
+
+**Total de Requerimientos Funcionales: 27**
+
+Cada requerimiento funcional tiene su correspondiente historia de usuario documentada en los Issues de GitHub, donde se incluyen los wireframes y criterios de aceptación detallados.
 
 ---
 
-## 4.1. Registro de Reclamos
+## 4.1. Módulo de Registro de Reclamos
+
+Este módulo permite a los usuarios (identificados o anónimos) registrar nuevos reclamos en el sistema, adjuntar evidencias y recibir confirmación.
 
 ### 4.1.1. Descripción y Prioridad
 
-El sistema debe permitir a los usuarios registrar nuevos reclamos proporcionando información básica sobre su identidad y el problema que desean reportar. Esta es una funcionalidad central del sistema, ya que constituye el punto de entrada de todos los casos.
+**Prioridad: ALTA**
 
-**Prioridad:** Alta
+El registro de reclamos es la funcionalidad principal del sistema. Permite a los clientes reportar problemas, quejas o solicitudes de manera estructurada, con la posibilidad de adjuntar evidencias y recibir un número de seguimiento único.
 
 ### 4.1.2. Secuencias de Estímulo/Respuesta
 
-1. El usuario accede a la pantalla de registro de reclamo
-2. El sistema muestra un formulario con los campos requeridos (nombre, documento, correo, descripción, categoría)
-3. El usuario completa los campos del formulario
-4. El usuario selecciona una categoría del menú desplegable (Técnico, Administrativo, Servicio)
-5. El usuario opcionalmente adjunta evidencias (documentos o imágenes)
-6. El usuario envía el formulario
-7. El sistema valida que todos los campos obligatorios estén completos y correctos
-8. El sistema genera un número único de reclamo
-9. El sistema almacena el reclamo en la base de datos con estado "Pendiente de Validación"
-10. El sistema muestra una pantalla de confirmación con el número de reclamo
-11. El sistema envía un correo electrónico de confirmación al usuario
+**Flujo Principal - Registro Identificado:**
+1. El usuario accede a la página de registro de reclamos
+2. El sistema muestra el formulario de registro
+3. El usuario completa los campos obligatorios (nombre, documento, correo, descripción, categoría)
+4. El usuario opcionalmente adjunta evidencias (hasta 3 archivos)
+5. El usuario hace clic en "Enviar Reclamo"
+6. El sistema valida los datos ingresados
+7. El sistema genera un número único de reclamo
+8. El sistema muestra pantalla de confirmación con el número
+9. El sistema envía email de confirmación al usuario
+10. El reclamo queda en estado "Pendiente de Validación"
 
-
-### Diagrama de Flujo del Proceso
-
-El siguiente diagrama ilustra visualmente el flujo completo del proceso de registro y gestión de reclamos:
-
-<img width="300" height="1584" alt="diagrama_flujo_reclamo" src="https://github.com/user-attachments/assets/131b588d-6782-486e-8d00-82d7841c686d" />
-
+**Flujo Alternativo - Registro Anónimo:**
+1. El usuario selecciona "Registrar reclamo anónimo"
+2. El sistema muestra formulario simplificado (solo descripción y categoría)
+3. El sistema muestra advertencia sobre limitaciones
+4. El usuario completa el formulario y envía
+5. El sistema genera número de reclamo y muestra confirmación
 
 ### 4.1.3. Requerimientos Funcionales
 
-**REQ-1:** El sistema debe validar que el campo de correo electrónico tenga un formato válido (contiene @ y dominio).
+#### **RF-01: Formulario de Registro de Reclamo Identificado**
 
-**REQ-2:** El sistema debe permitir adjuntar hasta 3 archivos como evidencia.
+El sistema debe proporcionar un formulario completo para que los clientes registren reclamos proporcionando su información personal.
 
-**REQ-3:** Los archivos adjuntos deben estar en formato PDF, JPG o PNG únicamente.
+**Criterios específicos:**
+- El formulario debe incluir campos para: nombre completo, número de documento, correo electrónico, descripción detallada y categoría del reclamo
+- Todos los campos deben ser obligatorios
+- El correo electrónico debe validarse con formato estándar (usuario@dominio.ext)
+- Las categorías disponibles deben ser: Técnico, Administrativo, Servicio
+- La descripción debe tener un mínimo de 50 caracteres
 
-**REQ-4:** Cada archivo adjunto no debe exceder los 5 MB de tamaño.
-
-**REQ-5:** El sistema debe generar un número único de reclamo con el formato `REC-AAAA-NNNNN` (donde AAAA es el año y NNNNN es un número secuencial de 5 dígitos).
-
-**REQ-6:** El sistema debe enviar un correo electrónico de confirmación al usuario con el número de reclamo y las instrucciones para el seguimiento.
-
-**REQ-7:** El sistema debe permitir registrar reclamos de forma anónima (sin proporcionar nombre, documento ni correo).
-
-**REQ-8:** Los reclamos anónimos deben recibir un número de reclamo pero no deben enviar correo de confirmación.
-
-**REQ-9:** Todos los campos obligatorios deben estar marcados con un asterisco (*) en la interfaz.
-
-**REQ-10:** El sistema debe mostrar mensajes de error claros cuando un campo no cumpla con las validaciones.
-
-**📋 Historia de Usuario:** [Ver Issue #1 - Registro de Reclamo Identificado](enlace-pendiente)  
-**📋 Historia de Usuario:** [Ver Issue #2 - Registro de Reclamo Anónimo](enlace-pendiente)
+👉 **[Ver Historia de Usuario completa en Issue #1](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/1)**
 
 ---
 
-## 4.2. Seguimiento de Reclamos
+#### **RF-02: Adjuntar Evidencias al Reclamo**
+
+El sistema debe permitir a los usuarios adjuntar archivos como evidencia al registrar un reclamo.
+
+**Criterios específicos:**
+- Permitir adjuntar hasta 3 archivos por reclamo
+- Formatos permitidos: PDF, JPG, PNG
+- Tamaño máximo por archivo: 5 MB
+- Mostrar preview de los archivos adjuntos antes de enviar
+- Permitir eliminar archivos adjuntos antes del envío final
+
+👉 **[Ver Historia de Usuario completa en Issue #2](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/2)**
+
+---
+
+#### **RF-03: Generación y Confirmación de Número de Reclamo**
+
+Al enviar un reclamo, el sistema debe generar un número único de seguimiento y mostrar una pantalla de confirmación.
+
+**Criterios específicos:**
+- Generar número único con formato REC-YYYY-XXXXX (donde YYYY es el año y XXXXX es un consecutivo)
+- Mostrar pantalla de confirmación con el número de reclamo destacado
+- Guardar el reclamo en estado "Pendiente de Validación"
+- Mostrar instrucciones claras sobre cómo realizar el seguimiento
+
+👉 **[Ver Historia de Usuario completa en Issue #3](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/3)**
+
+---
+
+#### **RF-04: Notificación por Email de Registro**
+
+El sistema debe enviar automáticamente un correo electrónico de confirmación al usuario cuando registre un reclamo.
+
+**Criterios específicos:**
+- Enviar email automáticamente tras registro exitoso
+- Incluir número de reclamo en el asunto y cuerpo del email
+- Incluir resumen del reclamo (categoría, descripción)
+- Incluir enlace directo para consultar el estado del reclamo
+- Incluir información de contacto del equipo de soporte
+
+👉 **[Ver Historia de Usuario completa en Issue #4](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/4)**
+
+---
+
+#### **RF-05: Registro de Reclamo Anónimo**
+
+El sistema debe permitir registrar reclamos de forma anónima sin proporcionar datos personales.
+
+**Criterios específicos:**
+- Formulario simplificado que solo solicita descripción y categoría
+- Mostrar advertencia clara sobre limitaciones (no seguimiento personalizado, no notificaciones)
+- Generar número de reclamo igual que en registros identificados
+- No solicitar ni almacenar datos personales
+- Permitir adjuntar evidencias de forma opcional
+
+👉 **[Ver Historia de Usuario completa en Issue #5](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/5)**
+
+---
+
+#### **RF-06: Validación de Datos del Formulario**
+
+El sistema debe validar todos los datos ingresados en el formulario antes de permitir el envío.
+
+**Criterios específicos:**
+- Validar formato de correo electrónico (expresión regular estándar)
+- Validar que campos obligatorios no estén vacíos
+- Validar longitud mínima de descripción (50 caracteres)
+- Validar tamaño y formato de archivos adjuntos
+- Mostrar mensajes de error claros, específicos y en español
+
+👉 **[Ver Historia de Usuario completa en Issue #6](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/6)**
+
+---
+
+## 4.2. Módulo de Seguimiento de Reclamos
+
+Este módulo permite a los usuarios consultar el estado de sus reclamos, ya sea a través de un panel autenticado o mediante consulta pública por número.
 
 ### 4.2.1. Descripción y Prioridad
 
-El sistema debe proporcionar a los usuarios la capacidad de consultar el estado actual de sus reclamos y revisar el historial completo de actualizaciones. Esta funcionalidad es esencial para la transparencia y la satisfacción del usuario.
+**Prioridad: ALTA**
 
-**Prioridad:** Alta
+El seguimiento de reclamos es esencial para mantener a los usuarios informados sobre el progreso de sus casos. Ofrece dos modalidades: panel personalizado para usuarios registrados y consulta pública para usuarios anónimos.
 
 ### 4.2.2. Secuencias de Estímulo/Respuesta
 
-**Modalidad 1: Panel de Usuario Autenticado**
+**Flujo Principal - Panel Autenticado:**
 1. El usuario inicia sesión en el sistema
-2. El sistema muestra el panel personal del usuario
-3. El sistema lista todos los reclamos registrados por ese usuario
-4. El usuario hace clic en un reclamo específico
-5. El sistema muestra el detalle completo del reclamo con su historial
+2. El sistema redirige al panel de seguimiento
+3. El sistema muestra lista de todos los reclamos del usuario
+4. El usuario puede filtrar por estado o categoría
+5. El usuario hace clic en un reclamo para ver detalles completos
+6. El sistema muestra toda la información del reclamo y su historial
 
-**Modalidad 2: Consulta por Número de Reclamo**
-1. El usuario accede a la pantalla de consulta pública
-2. El sistema muestra un formulario simple con un campo para el número de reclamo
-3. El usuario ingresa el número de reclamo
-4. El usuario hace clic en "Consultar"
-5. El sistema busca el reclamo en la base de datos
-6. El sistema muestra el estado actual del reclamo y las fechas clave (registro, última actualización)
+**Flujo Alternativo - Consulta Pública:**
+1. El usuario accede a la página de consulta pública
+2. El usuario ingresa el número de reclamo
+3. El sistema busca el reclamo en la base de datos
+4. El sistema muestra información básica del estado del reclamo
 
 ### 4.2.3. Requerimientos Funcionales
 
-**REQ-11:** El sistema debe mostrar en el panel de usuario una lista de todos los reclamos registrados por ese usuario.
+#### **RF-07: Panel de Seguimiento para Usuario Autenticado**
 
-**REQ-12:** La lista de reclamos debe mostrar: número de reclamo, categoría, estado actual, fecha de registro y fecha de última actualización.
+Los usuarios registrados deben poder ver todos sus reclamos en un panel personalizado.
 
-**REQ-13:** El usuario debe poder hacer clic en cualquier reclamo de la lista para ver su detalle completo.
+**Criterios específicos:**
+- Mostrar lista completa de todos los reclamos del usuario
+- Mostrar información resumida: número, fecha, categoría, estado
+- Incluir resumen de estados (total de reclamos, activos, cerrados, rechazados)
+- Permitir filtros por estado y categoría
+- Ordenar por fecha de registro (más recientes primero)
 
-**REQ-14:** La vista de detalle debe mostrar toda la información del reclamo: descripción, evidencias adjuntas, estado actual y historial completo de cambios.
-
-**REQ-15:** El sistema debe proporcionar una pantalla de consulta pública donde cualquier persona pueda ingresar un número de reclamo.
-
-**REQ-16:** La consulta pública debe mostrar únicamente: número de reclamo, categoría, estado actual, fecha de registro y fecha de última actualización (sin mostrar datos personales).
-
-**REQ-17:** Si el número de reclamo no existe, el sistema debe mostrar un mensaje claro indicando que no se encontró.
-
-**REQ-18:** El historial debe mostrar todas las acciones realizadas sobre el reclamo en orden cronológico inverso (más reciente primero).
-
-**📋 Historia de Usuario:** [Ver Issue #3 - Panel de Seguimiento para Usuario Autenticado](enlace-pendiente)  
-**📋 Historia de Usuario:** [Ver Issue #4 - Consulta Pública por Número de Reclamo](enlace-pendiente)
+👉 **[Ver Historia de Usuario completa en Issue #7](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/7)**
 
 ---
 
-## 4.3. Validación de Reclamos
+#### **RF-08: Consulta Pública por Número de Reclamo**
+
+Cualquier usuario (sin autenticación) debe poder consultar el estado de un reclamo ingresando su número.
+
+**Criterios específicos:**
+- Campo de búsqueda simple por número de reclamo
+- Mostrar información básica: número, estado, fecha de registro
+- No mostrar datos personales sensibles del reclamante
+- Mostrar mensaje de error claro si el número no existe
+- No requerir inicio de sesión
+
+👉 **[Ver Historia de Usuario completa en Issue #8](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/8)**
+
+---
+
+#### **RF-09: Detalle Completo de un Reclamo**
+
+El sistema debe mostrar toda la información detallada de un reclamo cuando el usuario lo seleccione.
+
+**Criterios específicos:**
+- Mostrar número, fecha, categoría, estado, descripción completa
+- Mostrar evidencias adjuntas con opción de descarga
+- Mostrar agente asignado (si aplica)
+- Mostrar historial completo de cambios de estado
+- Mostrar comentarios del agente (si hay)
+
+👉 **[Ver Historia de Usuario completa en Issue #9](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/9)**
+
+---
+
+#### **RF-10: Búsqueda y Filtrado de Reclamos**
+
+Los usuarios deben poder buscar y filtrar sus reclamos por diferentes criterios.
+
+**Criterios específicos:**
+- Filtro por estado (Pendiente, Activo, En Proceso, Cerrado, Rechazado)
+- Filtro por categoría (Técnico, Administrativo, Servicio)
+- Filtro por rango de fechas (fecha desde - fecha hasta)
+- Búsqueda por número de reclamo
+- Búsqueda por palabras clave en la descripción
+
+👉 **[Ver Historia de Usuario completa en Issue #10](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/10)**
+
+---
+
+## 4.3. Módulo de Validación y Gestión de Reclamos
+
+Este módulo permite a los agentes validar, asignar y gestionar el ciclo de vida de los reclamos.
 
 ### 4.3.1. Descripción y Prioridad
 
-El sistema debe implementar un flujo de validación donde un agente de soporte (moderador) revisa cada reclamo nuevo antes de que sea marcado como "activo" y asignado para su atención. Esto asegura que solo reclamos legítimos y completos sean procesados.
+**Prioridad: ALTA**
 
-**Prioridad:** Alta
+La validación y gestión de reclamos es fundamental para el flujo de trabajo del sistema. Permite a los agentes revisar, aprobar, asignar y dar seguimiento a los reclamos.
 
 ### 4.3.2. Secuencias de Estímulo/Respuesta
 
-1. Un nuevo reclamo es registrado y queda en estado "Pendiente de Validación"
-2. Un agente de soporte accede al panel de validación
-3. El sistema muestra una lista de reclamos pendientes de validación
-4. El agente selecciona un reclamo para revisar
-5. El sistema muestra el detalle completo del reclamo (descripción, evidencias, datos del usuario)
-6. El agente revisa la información y decide aprobar o rechazar el reclamo
-7. Si aprueba: el sistema cambia el estado a "Activo" y el reclamo queda disponible para asignación
-8. Si rechaza: el sistema cambia el estado a "Rechazado" y registra el motivo del rechazo
-9. El sistema envía una notificación al usuario informando la decisión
+**Flujo Principal - Validación:**
+1. El agente accede al panel de validación
+2. El sistema muestra lista de reclamos pendientes
+3. El agente selecciona un reclamo para revisar
+4. El agente revisa los detalles y evidencias
+5. El agente aprueba o rechaza el reclamo
+6. Si rechaza, el sistema solicita motivo obligatorio
+7. El sistema actualiza el estado y registra la acción
+8. El sistema envía notificación al usuario
+
+**Flujo Principal - Asignación:**
+1. El administrador/agente accede a un reclamo activo
+2. El sistema muestra lista de agentes disponibles
+3. El administrador selecciona un agente
+4. El sistema asigna el reclamo y registra la acción
+5. El sistema notifica al agente asignado
 
 ### 4.3.3. Requerimientos Funcionales
 
-**REQ-19:** El sistema debe crear automáticamente todos los reclamos nuevos con el estado "Pendiente de Validación".
+#### **RF-11: Panel de Validación para Agentes**
 
-**REQ-20:** Solo los usuarios con rol de Agente o Administrador deben poder acceder al panel de validación.
+Los agentes deben tener un panel para revisar y validar reclamos pendientes.
 
-**REQ-21:** El panel de validación debe mostrar una lista de todos los reclamos en estado "Pendiente de Validación".
+**Criterios específicos:**
+- Mostrar lista de todos los reclamos pendientes de validación
+- Mostrar contador de reclamos pendientes
+- Mostrar información resumida de cada reclamo (número, fecha, categoría)
+- Permitir ver detalle completo antes de tomar decisión
+- Ordenar por fecha de registro (más antiguos primero)
 
-**REQ-22:** El agente debe poder aprobar un reclamo, cambiando su estado a "Activo".
-
-**REQ-23:** El agente debe poder rechazar un reclamo, cambiando su estado a "Rechazado" y proporcionando un motivo.
-
-**REQ-24:** El sistema debe enviar una notificación por correo al usuario cuando su reclamo sea aprobado.
-
-**REQ-25:** El sistema debe enviar una notificación por correo al usuario cuando su reclamo sea rechazado, incluyendo el motivo.
-
-**REQ-26:** El sistema debe registrar en el historial quién validó el reclamo, cuándo y qué decisión tomó.
-
-**📋 Historia de Usuario:** [Ver Issue #5 - Validación de Reclamos por Agente](enlace-pendiente)
+👉 **[Ver Historia de Usuario completa en Issue #11](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/11)**
 
 ---
 
-## 4.4. Gestión de Usuarios y Roles
+#### **RF-12: Aprobar o Rechazar Reclamos**
+
+Los agentes deben poder aprobar o rechazar reclamos pendientes de validación.
+
+**Criterios específicos:**
+- Botón "Aprobar" que cambia el estado a "Activo"
+- Botón "Rechazar" que cambia el estado a "Rechazado"
+- Solicitar motivo obligatorio al rechazar (mínimo 20 caracteres)
+- Registrar acción en historial de trazabilidad con fecha, hora y usuario
+- Enviar notificación automática al usuario
+
+👉 **[Ver Historia de Usuario completa en Issue #12](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/12)**
+
+---
+
+#### **RF-13: Asignación de Reclamos a Agentes**
+
+Los administradores y agentes deben poder asignar reclamos a agentes específicos para su atención.
+
+**Criterios específicos:**
+- Dropdown con lista de agentes disponibles
+- Mostrar carga de trabajo actual de cada agente (número de reclamos asignados)
+- Permitir reasignación a otro agente si es necesario
+- Registrar asignación en historial de trazabilidad
+- Notificar al agente asignado por email y alerta interna
+
+👉 **[Ver Historia de Usuario completa en Issue #13](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/13)**
+
+---
+
+#### **RF-14: Actualización de Estado de Reclamos**
+
+Los agentes deben poder actualizar el estado de los reclamos asignados a ellos.
+
+**Criterios específicos:**
+- Dropdown con estados disponibles: Activo, En Proceso, Cerrado
+- Campo opcional para agregar comentario sobre el cambio de estado
+- Solicitar confirmación al cerrar un reclamo
+- Registrar cambio en historial de trazabilidad
+- Enviar notificación automática al usuario
+
+👉 **[Ver Historia de Usuario completa en Issue #14](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/14)**
+
+---
+
+#### **RF-15: Agregar Comentarios a Reclamos**
+
+Los agentes deben poder agregar comentarios internos o visibles para el usuario en los reclamos.
+
+**Criterios específicos:**
+- Campo de texto para escribir el comentario
+- Checkbox para marcar como "Visible para usuario" o "Interno"
+- Mostrar autor y fecha/hora del comentario
+- Permitir múltiples comentarios por reclamo
+- Notificar al usuario solo si el comentario es visible
+
+👉 **[Ver Historia de Usuario completa en Issue #15](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/15)**
+
+---
+
+## 4.4. Módulo de Gestión de Usuarios
+
+Este módulo permite a los administradores gestionar las cuentas de usuario del sistema.
 
 ### 4.4.1. Descripción y Prioridad
 
-El sistema debe implementar un modelo de control de acceso basado en roles (RBAC) con tres tipos de usuarios: Administrador, Agente de Soporte y Cliente. Cada rol tiene permisos específicos que determinan qué acciones puede realizar en el sistema.
+**Prioridad: ALTA**
 
-**Prioridad:** Alta
+La gestión de usuarios es esencial para controlar el acceso al sistema y mantener la seguridad. Permite crear, editar y administrar cuentas con diferentes roles.
 
 ### 4.4.2. Secuencias de Estímulo/Respuesta
 
-**Creación de Usuario (por Administrador):**
-1. El administrador accede al panel de gestión de usuarios
-2. El sistema muestra una lista de todos los usuarios del sistema
-3. El administrador hace clic en "Crear nuevo usuario"
-4. El sistema muestra un formulario con los campos: nombre, correo, contraseña, rol
-5. El administrador completa el formulario y selecciona el rol
-6. El sistema valida los datos y crea el usuario
-7. El sistema envía un correo al nuevo usuario con sus credenciales
-
-**Asignación de Reclamo a Agente:**
-1. Un administrador o agente accede al detalle de un reclamo activo
-2. El sistema muestra la opción de asignar el reclamo a un agente
-3. El usuario selecciona un agente de la lista de agentes disponibles
-4. El sistema asigna el reclamo al agente seleccionado
-5. El sistema envía una notificación al agente asignado
+**Flujo Principal - Crear Usuario:**
+1. El administrador accede al módulo de gestión de usuarios
+2. El administrador hace clic en "Crear Nuevo Usuario"
+3. El sistema muestra formulario de creación
+4. El administrador completa los datos y selecciona el rol
+5. El sistema valida que el correo no exista
+6. El sistema crea el usuario y genera contraseña temporal
+7. El sistema envía credenciales al nuevo usuario por email
 
 ### 4.4.3. Requerimientos Funcionales
 
-**REQ-27:** El sistema debe soportar tres roles de usuario: Administrador, Agente y Cliente.
+#### **RF-16: Crear Nuevos Usuarios**
 
-**REQ-28:** Solo los Administradores deben poder crear, modificar y eliminar usuarios.
+Los administradores deben poder crear nuevos usuarios del sistema y asignarles roles.
 
-**REQ-29:** Solo los Administradores deben poder asignar roles a los usuarios.
+**Criterios específicos:**
+- Formulario con campos: nombre completo, correo electrónico, contraseña inicial, rol
+- Roles disponibles: Administrador, Agente, Cliente
+- Validar que el correo no exista previamente en el sistema
+- Opción de generar contraseña temporal automática
+- Enviar email con credenciales al nuevo usuario
 
-**REQ-30:** Los Administradores deben tener acceso a todas las funcionalidades del sistema.
-
-**REQ-31:** Los Agentes deben poder validar reclamos, actualizar estados, asignar reclamos y generar reportes parciales.
-
-**REQ-32:** Los Clientes solo deben poder registrar reclamos y consultar sus propios reclamos.
-
-**REQ-33:** El sistema debe permitir asignar un reclamo a un agente específico.
-
-**REQ-34:** Un reclamo solo puede estar asignado a un agente a la vez.
-
-**REQ-35:** El sistema debe permitir reasignar un reclamo de un agente a otro.
-
-**REQ-36:** El sistema debe registrar en el historial todas las asignaciones y reasignaciones.
-
-**📋 Historia de Usuario:** [Ver Issue #6 - Gestión de Usuarios por Administrador](enlace-pendiente)  
-**📋 Historia de Usuario:** [Ver Issue #7 - Asignación de Reclamos a Agentes](enlace-pendiente)
+👉 **[Ver Historia de Usuario completa en Issue #16](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/16)**
 
 ---
 
-## 4.5. Sistema de Notificaciones
+#### **RF-17: Editar Información de Usuarios**
+
+Los administradores deben poder editar la información de los usuarios existentes.
+
+**Criterios específicos:**
+- Permitir editar: nombre completo, correo electrónico, rol
+- No permitir editar contraseña desde esta función (existe función separada)
+- Validar que el nuevo correo no esté en uso por otro usuario
+- Registrar cambios en log de auditoría
+- Notificar al usuario si se cambia su rol
+
+👉 **[Ver Historia de Usuario completa en Issue #17](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/17)**
+
+---
+
+#### **RF-18: Activar/Desactivar Usuarios**
+
+Los administradores deben poder activar o desactivar cuentas de usuario.
+
+**Criterios específicos:**
+- Toggle de estado Activo/Inactivo en la tabla de usuarios
+- Usuarios inactivos no pueden iniciar sesión en el sistema
+- Mantener todos los datos del usuario al desactivar (no eliminar)
+- Permitir reactivar usuarios desactivados
+- Registrar cambio de estado en log de auditoría
+
+👉 **[Ver Historia de Usuario completa en Issue #18](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/18)**
+
+---
+
+#### **RF-19: Listar y Buscar Usuarios**
+
+Los administradores deben poder ver una lista de todos los usuarios y buscar usuarios específicos.
+
+**Criterios específicos:**
+- Tabla con columnas: nombre, correo, rol, estado, fecha de creación
+- Filtro por rol (Todos, Administrador, Agente, Cliente)
+- Filtro por estado (Todos, Activo, Inactivo)
+- Búsqueda por nombre o correo electrónico
+- Paginación si hay más de 20 usuarios
+
+👉 **[Ver Historia de Usuario completa en Issue #19](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/19)**
+
+---
+
+## 4.5. Módulo de Notificaciones
+
+Este módulo gestiona las notificaciones automáticas por email y las alertas internas del sistema.
 
 ### 4.5.1. Descripción y Prioridad
 
-El sistema debe enviar notificaciones automáticas a los usuarios cuando ocurran eventos importantes relacionados con sus reclamos. Las notificaciones se envían por dos canales: correo electrónico y alertas dentro de la aplicación.
+**Prioridad: MEDIA**
 
-**Prioridad:** Media
+Las notificaciones mantienen a los usuarios informados sobre cambios importantes en sus reclamos, mejorando la comunicación y transparencia del sistema.
 
 ### 4.5.2. Secuencias de Estímulo/Respuesta
 
-1. Ocurre un evento que requiere notificación (registro de reclamo, cambio de estado, asignación, cierre)
-2. El sistema identifica al usuario que debe ser notificado
-3. El sistema genera el contenido de la notificación según el tipo de evento
-4. El sistema envía un correo electrónico al usuario con la información del evento
-5. Si el usuario tiene cuenta en el sistema, el sistema también crea una alerta interna
-6. La próxima vez que el usuario inicie sesión, el sistema muestra las alertas pendientes
+**Flujo Principal - Email:**
+1. Ocurre un evento importante en un reclamo (registro, cambio de estado, etc.)
+2. El sistema identifica al usuario afectado
+3. El sistema genera el contenido del email según el tipo de evento
+4. El sistema envía el email a través del servidor SMTP
+5. El sistema registra el envío en el log
+
+**Flujo Principal - Alerta Interna:**
+1. Ocurre un evento importante
+2. El sistema crea una notificación interna
+3. El usuario ve el contador de notificaciones no leídas
+4. El usuario hace clic en el ícono de notificaciones
+5. El sistema muestra la lista de notificaciones
 
 ### 4.5.3. Requerimientos Funcionales
 
-**REQ-37:** El sistema debe enviar una notificación por correo cuando un reclamo es registrado exitosamente.
+#### **RF-20: Notificaciones por Correo Electrónico**
 
-**REQ-38:** El sistema debe enviar una notificación por correo cuando un reclamo cambia de estado.
+El sistema debe enviar notificaciones automáticas por email cuando ocurran eventos importantes en un reclamo.
 
-**REQ-39:** El sistema debe enviar una notificación por correo cuando un reclamo es asignado a un agente.
+**Criterios específicos:**
+- Enviar email al registrar un nuevo reclamo
+- Enviar email al cambiar el estado del reclamo
+- Enviar email al asignar o reasignar agente
+- Enviar email al agregar un comentario visible para el usuario
+- Enviar email al cerrar el reclamo
 
-**REQ-40:** El sistema debe enviar una notificación por correo cuando un reclamo es cerrado.
-
-**REQ-41:** Las notificaciones por correo deben incluir: número de reclamo, evento que ocurrió, estado actual y enlace para consultar detalles.
-
-**REQ-42:** El sistema debe crear alertas internas para usuarios autenticados cuando ocurran eventos en sus reclamos.
-
-**REQ-43:** Las alertas internas deben mostrarse en el panel del usuario con un indicador visual (badge con número).
-
-**REQ-44:** El usuario debe poder marcar las alertas como leídas.
-
-**REQ-45:** El sistema no debe enviar correos a reclamos anónimos.
-
-**📋 Historia de Usuario:** [Ver Issue #8 - Notificaciones Automáticas por Correo](enlace-pendiente)  
-**📋 Historia de Usuario:** [Ver Issue #9 - Alertas Internas en el Panel](enlace-pendiente)
+👉 **[Ver Historia de Usuario completa en Issue #20](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/20)**
 
 ---
 
-## 4.6. Generación de Reportes
+#### **RF-21: Alertas Internas en el Panel**
+
+Los usuarios autenticados deben ver alertas dentro del sistema cuando haya actualizaciones en sus reclamos.
+
+**Criterios específicos:**
+- Ícono de campana en la barra superior con contador de notificaciones no leídas
+- Dropdown con lista de notificaciones recientes (últimas 5)
+- Diferenciar visualmente notificaciones leídas y no leídas
+- Marcar como leída automáticamente al hacer clic
+- Enlace a "Ver todas las notificaciones"
+
+👉 **[Ver Historia de Usuario completa en Issue #21](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/21)**
+
+---
+
+#### **RF-22: Centro de Notificaciones**
+
+Los usuarios deben tener una página dedicada para ver todas sus notificaciones históricas.
+
+**Criterios específicos:**
+- Lista completa de todas las notificaciones del usuario
+- Filtro por tipo (Registro, Cambio de estado, Asignación, Comentario, Cierre)
+- Filtro por estado (Leídas, No leídas, Todas)
+- Ordenar por fecha (más recientes primero)
+- Botón "Marcar todas como leídas"
+
+👉 **[Ver Historia de Usuario completa en Issue #22](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/22)**
+
+---
+
+## 4.6. Módulo de Reportes y Estadísticas
+
+Este módulo permite a los administradores generar reportes, visualizar métricas y exportar datos.
 
 ### 4.6.1. Descripción y Prioridad
 
-El sistema debe proporcionar herramientas de generación de reportes que permitan a los administradores y agentes analizar el desempeño del sistema y obtener estadísticas sobre los reclamos.
+**Prioridad: MEDIA**
 
-**Prioridad:** Media
+Los reportes y estadísticas proporcionan información valiosa para la toma de decisiones y el análisis del desempeño del sistema.
 
 ### 4.6.2. Secuencias de Estímulo/Respuesta
 
-1. Un administrador o agente accede al módulo de reportes
-2. El sistema muestra un formulario con opciones de filtrado
-3. El usuario selecciona los filtros deseados (tipo de reclamo, rango de fechas, estado, responsable)
-4. El usuario hace clic en "Generar reporte"
-5. El sistema consulta la base de datos aplicando los filtros
-6. El sistema genera el reporte con tablas y gráficos
-7. El sistema muestra el reporte en pantalla
-8. El usuario puede exportar el reporte a PDF o Excel
+**Flujo Principal - Generar Reporte:**
+1. El administrador accede al módulo de reportes
+2. El administrador selecciona filtros (tipo, estado, responsable, fechas)
+3. El administrador hace clic en "Generar Reporte"
+4. El sistema procesa los datos según los filtros
+5. El sistema muestra el reporte con gráficos y tablas
+6. El administrador puede exportar a PDF o Excel
 
 ### 4.6.3. Requerimientos Funcionales
 
-**REQ-46:** El sistema debe permitir generar reportes filtrados por tipo de reclamo (Técnico, Administrativo, Servicio).
+#### **RF-23: Generación de Reportes Administrativos**
 
-**REQ-47:** El sistema debe permitir generar reportes filtrados por estado (Pendiente, Activo, En Proceso, Cerrado, Rechazado).
+Los administradores deben poder generar reportes con estadísticas y métricas del sistema.
 
-**REQ-48:** El sistema debe permitir generar reportes filtrados por responsable asignado.
+**Criterios específicos:**
+- Filtros disponibles: tipo de reclamo, estado, responsable, rango de fechas
+- Métricas mostradas: total de reclamos, tiempo promedio de respuesta, cerrados, en proceso
+- Gráficos: reclamos por estado (pie chart), reclamos por categoría (bar chart)
+- Tabla de datos detallados
+- Botón "Generar Reporte"
 
-**REQ-49:** El sistema debe permitir generar reportes filtrados por rango de fechas.
-
-**REQ-50:** El sistema debe calcular y mostrar el tiempo promedio de respuesta (desde registro hasta cierre).
-
-**REQ-51:** El sistema debe mostrar el total de reclamos según los filtros aplicados.
-
-**REQ-52:** El sistema debe mostrar la distribución de reclamos por estado en formato gráfico (gráfico de barras o pastel).
-
-**REQ-53:** El sistema debe permitir exportar los reportes a formato PDF.
-
-**REQ-54:** El sistema debe permitir exportar los reportes a formato Excel (.xlsx).
-
-**REQ-55:** Los Agentes solo deben poder generar reportes de los reclamos asignados a ellos.
-
-**REQ-56:** Los Administradores deben poder generar reportes de todos los reclamos del sistema.
-
-**📋 Historia de Usuario:** [Ver Issue #10 - Generación de Reportes Administrativos](enlace-pendiente)  
-**📋 Historia de Usuario:** [Ver Issue #11 - Exportación de Reportes a PDF/Excel](enlace-pendiente)
+👉 **[Ver Historia de Usuario completa en Issue #23](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/23)**
 
 ---
 
-## 4.7. Trazabilidad y Auditoría
+#### **RF-24: Exportación de Reportes a PDF**
+
+Los administradores deben poder exportar los reportes generados a formato PDF.
+
+**Criterios específicos:**
+- Botón "Exportar a PDF" visible en la vista de reporte
+- Incluir todos los datos, gráficos y tablas del reporte
+- Formato profesional con logo del sistema y encabezados
+- Incluir fecha de generación y filtros aplicados
+- Descarga automática del archivo PDF
+
+👉 **[Ver Historia de Usuario completa en Issue #24](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/24)**
+
+---
+
+#### **RF-25: Exportación de Reportes a Excel**
+
+Los administradores deben poder exportar los datos de los reportes a formato Excel.
+
+**Criterios específicos:**
+- Botón "Exportar a Excel" visible en la vista de reporte
+- Incluir tabla de datos en formato editable
+- Incluir hoja adicional con resumen de métricas
+- Formato con encabezados y filtros de Excel
+- Descarga automática del archivo .xlsx
+
+👉 **[Ver Historia de Usuario completa en Issue #25](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/25)**
+
+---
+
+#### **RF-26: Dashboard de Métricas en Tiempo Real**
+
+Los administradores deben tener un dashboard con métricas y estadísticas en tiempo real del sistema.
+
+**Criterios específicos:**
+- Tarjetas con métricas clave: total reclamos, pendientes, en proceso, cerrados hoy
+- Gráfico de tendencia de reclamos por día (últimos 30 días)
+- Gráfico de distribución por categoría (pie chart)
+- Lista de agentes con su carga de trabajo actual
+- Actualización automática cada 5 minutos
+
+👉 **[Ver Historia de Usuario completa en Issue #26](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/26)**
+
+---
+
+## 4.7. Módulo de Trazabilidad y Auditoría
+
+Este módulo garantiza la trazabilidad completa de todas las acciones realizadas en el sistema.
 
 ### 4.7.1. Descripción y Prioridad
 
-El sistema debe registrar automáticamente todas las acciones realizadas sobre cada reclamo para proporcionar un historial completo y permitir auditorías.
+**Prioridad: ALTA**
 
-**Prioridad:** Alta
+La trazabilidad es fundamental para cumplir con requisitos de auditoría y garantizar la transparencia del sistema.
 
 ### 4.7.2. Secuencias de Estímulo/Respuesta
 
-1. Un usuario realiza una acción sobre un reclamo (crear, modificar, cambiar estado, asignar, cerrar)
-2. El sistema ejecuta la acción solicitada
-3. El sistema registra automáticamente en la tabla de historial: ID del reclamo, acción realizada, usuario que la realizó, fecha y hora, detalles adicionales
-4. Cuando un usuario consulta el detalle de un reclamo, el sistema muestra el historial completo en orden cronológico
+**Flujo Principal:**
+1. El usuario accede al detalle de un reclamo
+2. El usuario hace clic en la pestaña "Historial"
+3. El sistema muestra timeline vertical con todas las acciones
+4. El usuario puede ver detalles de cada acción (fecha, hora, usuario, descripción)
 
 ### 4.7.3. Requerimientos Funcionales
 
-**REQ-57:** El sistema debe registrar automáticamente en el historial la creación de cada reclamo.
+#### **RF-27: Historial Completo de Acciones (Trazabilidad)**
 
-**REQ-58:** El sistema debe registrar en el historial cada cambio de estado de un reclamo.
+El sistema debe registrar y mostrar un historial completo de todas las acciones realizadas sobre cada reclamo.
 
-**REQ-59:** El sistema debe registrar en el historial cada asignación o reasignación de un reclamo.
+**Criterios específicos:**
+- Timeline vertical con todas las acciones en orden cronológico
+- Registrar: creación, aprobación/rechazo, asignación, cambio de estado, comentarios, cierre
+- Mostrar para cada acción: fecha y hora exacta, usuario responsable, descripción detallada
+- Iconos diferenciados por tipo de acción
+- No permitir editar o eliminar registros del historial (inmutabilidad)
 
-**REQ-60:** El sistema debe registrar en el historial el cierre de un reclamo.
-
-**REQ-61:** El sistema debe registrar en el historial cualquier modificación a los datos del reclamo.
-
-**REQ-62:** Cada entrada del historial debe incluir: fecha y hora exacta, usuario que realizó la acción, tipo de acción y detalles relevantes.
-
-**REQ-63:** El historial debe mostrarse en orden cronológico inverso (más reciente primero).
-
-**REQ-64:** El historial debe ser de solo lectura; los usuarios no deben poder modificar o eliminar entradas del historial.
-
-**REQ-65:** Los Administradores deben poder consultar el historial completo de cualquier reclamo.
-
-**REQ-66:** Los Agentes deben poder consultar el historial de los reclamos asignados a ellos.
-
-**REQ-67:** Los Clientes deben poder consultar el historial de sus propios reclamos.
-
-**📋 Historia de Usuario:** [Ver Issue #12 - Trazabilidad Completa de Acciones](enlace-pendiente)
+👉 **[Ver Historia de Usuario completa en Issue #27](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/27)**
 
 ---
 
-## 4.8. Gestión de Estados de Reclamos
+## 📊 Resumen de Requerimientos Funcionales
 
-### 4.8.1. Descripción y Prioridad
-
-El sistema debe implementar un flujo de estados que refleje el ciclo de vida de un reclamo desde su registro hasta su cierre.
-
-**Prioridad:** Alta
-
-### 4.8.2. Secuencias de Estímulo/Respuesta
-
-1. Un agente accede al detalle de un reclamo
-2. El sistema muestra el estado actual del reclamo
-3. El agente selecciona la opción de cambiar estado
-4. El sistema muestra los estados disponibles según el estado actual
-5. El agente selecciona el nuevo estado
-6. El agente opcionalmente agrega un comentario sobre el cambio
-7. El sistema actualiza el estado del reclamo
-8. El sistema registra el cambio en el historial
-9. El sistema envía una notificación al usuario
-
-### 4.8.3. Requerimientos Funcionales
-
-**REQ-68:** El sistema debe soportar los siguientes estados: Pendiente de Validación, Activo, En Proceso, Cerrado, Rechazado.
-
-**REQ-69:** Todo reclamo nuevo debe crearse en estado "Pendiente de Validación".
-
-**REQ-70:** Solo los Agentes y Administradores deben poder cambiar el estado de un reclamo.
-
-**REQ-71:** El sistema debe validar que las transiciones de estado sean lógicas (por ejemplo, no permitir pasar de Cerrado a Pendiente).
-
-**REQ-72:** El sistema debe permitir agregar un comentario opcional al cambiar el estado.
-
-**REQ-73:** El sistema debe mostrar el estado actual del reclamo de forma visual (con colores: verde para Cerrado, amarillo para En Proceso, etc.).
-
-**REQ-74:** El sistema debe actualizar la fecha de última actualización cada vez que cambie el estado.
-
-**📋 Historia de Usuario:** [Ver Issue #13 - Actualización de Estados por Agente](enlace-pendiente)
-
----
-
-## Resumen de Requerimientos Funcionales
-
-| ID | Característica | Prioridad | Issues Relacionados |
-|----|----------------|-----------|---------------------|
-| 4.1 | Registro de Reclamos | Alta | #1, #2 |
-| 4.2 | Seguimiento de Reclamos | Alta | #3, #4 |
-| 4.3 | Validación de Reclamos | Alta | #5 |
-| 4.4 | Gestión de Usuarios y Roles | Alta | #6, #7 |
-| 4.5 | Sistema de Notificaciones | Media | #8, #9 |
-| 4.6 | Generación de Reportes | Media | #10, #11 |
-| 4.7 | Trazabilidad y Auditoría | Alta | #12 |
-| 4.8 | Gestión de Estados | Alta | #13 |
-
-**Total de Requerimientos Específicos:** 74 (REQ-1 a REQ-74)
+| Módulo | Cantidad de RF | Rango de IDs | Prioridad |
+|--------|----------------|--------------|-----------|
+| Registro de Reclamos | 6 | RF-01 a RF-06 | Alta |
+| Seguimiento de Reclamos | 4 | RF-07 a RF-10 | Alta |
+| Validación y Gestión | 5 | RF-11 a RF-15 | Alta |
+| Gestión de Usuarios | 4 | RF-16 a RF-19 | Alta |
+| Notificaciones | 3 | RF-20 a RF-22 | Media |
+| Reportes y Estadísticas | 4 | RF-23 a RF-26 | Media |
+| Trazabilidad | 1 | RF-27 | Alta |
+| **TOTAL** | **27** | **RF-01 a RF-27** | - |
 
 ---
 
