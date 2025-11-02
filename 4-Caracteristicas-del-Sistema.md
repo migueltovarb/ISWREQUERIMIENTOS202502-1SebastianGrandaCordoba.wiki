@@ -26,6 +26,14 @@ El sistema debe permitir a los usuarios registrar nuevos reclamos proporcionando
 10. El sistema muestra una pantalla de confirmación con el número de reclamo
 11. El sistema envía un correo electrónico de confirmación al usuario
 
+
+### Diagrama de Flujo del Proceso
+
+El siguiente diagrama ilustra visualmente el flujo completo del proceso de registro y gestión de reclamos:
+
+<img width="300" height="1584" alt="diagrama_flujo_reclamo" src="https://github.com/user-attachments/assets/131b588d-6782-486e-8d00-82d7841c686d" />
+
+
 ### 4.1.3. Requerimientos Funcionales
 
 **REQ-1:** El sistema debe validar que el campo de correo electrónico tenga un formato válido (contiene @ y dominio).
