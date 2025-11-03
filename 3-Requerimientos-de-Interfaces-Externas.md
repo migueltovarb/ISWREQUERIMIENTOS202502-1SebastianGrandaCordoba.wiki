@@ -8,7 +8,7 @@ El sistema proporciona interfaces de usuario diseñadas para ser intuitivas, acc
 
 El siguiente Style Tile define la identidad visual del sistema, incluyendo la paleta de colores, tipografías, estilos de botones y elementos de interfaz que se utilizarán de manera consistente en toda la aplicación:
 
-<img width="1136" height="824" alt="style_tile (1)" src="https://github.com/user-attachments/assets/dfbaefec-5895-48b4-987c-df0dbab0ad71" />
+<img width="1136" height="624" alt="style_tile (1)" src="https://github.com/user-attachments/assets/dfbaefec-5895-48b4-987c-df0dbab0ad71" />
 
 
 ### User Mapping ###
