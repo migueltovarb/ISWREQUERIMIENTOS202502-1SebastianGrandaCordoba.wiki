@@ -52,7 +52,7 @@ El sistema debe proporcionar un formulario completo para que los clientes regist
 - Las categorías disponibles deben ser: Técnico, Administrativo, Servicio
 - La descripción debe tener un mínimo de 50 caracteres
 
-👉 **[Ver Historia de Usuario completa en Issue #1](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/1)**
+👉 **[Ver Historia de Usuario completa en Issue #1](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/1#issue-3580235920)**
 
 ---
 
