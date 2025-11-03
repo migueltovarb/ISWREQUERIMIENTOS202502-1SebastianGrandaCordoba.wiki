@@ -11,11 +11,11 @@ El siguiente Style Tile define la identidad visual del sistema, incluyendo la pa
 <img width="1536" height="1024" alt="style_tile (1)" src="https://github.com/user-attachments/assets/dfbaefec-5895-48b4-987c-df0dbab0ad71" />
 
 
-_Instrucciones para insertar el Style Tile:_
-1. _Haz clic en "Edit" en esta página_
-2. _Arrastra y suelta la imagen del Style Tile directamente en el editor_
-3. _La imagen se subirá automáticamente y aparecerá en formato `![nombre](url)`_
-4. _Guarda la página_
+### User Mapping ###
+
+<img width="7800" height="4500" alt="user_mapping_COMPLETO" src="https://github.com/user-attachments/assets/e3940cdb-3b0e-4c3e-8376-fd1c6857044b" />
+
+
 
 ### Elementos de la Interfaz de Usuario
 
