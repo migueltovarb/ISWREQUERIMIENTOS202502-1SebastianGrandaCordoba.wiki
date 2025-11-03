@@ -13,7 +13,7 @@ El siguiente Style Tile define la identidad visual del sistema, incluyendo la pa
 
 ### User Mapping ###
 
-<img width="7800" height="4500" alt="user_mapping_COMPLETO" src="https://github.com/user-attachments/assets/e3940cdb-3b0e-4c3e-8376-fd1c6857044b" />
+<img width="780" height="450" alt="user_mapping_COMPLETO" src="https://github.com/user-attachments/assets/e3940cdb-3b0e-4c3e-8376-fd1c6857044b" />
 
 
 
