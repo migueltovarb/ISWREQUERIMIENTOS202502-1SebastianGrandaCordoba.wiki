@@ -67,7 +67,7 @@ El sistema debe permitir a los usuarios adjuntar archivos como evidencia al regi
 - Mostrar preview de los archivos adjuntos antes de enviar
 - Permitir eliminar archivos adjuntos antes del envío final
 
-👉 **[Ver Historia de Usuario completa en Issue #2](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/2)**
+👉 **[Ver Historia de Usuario completa en Issue #2](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/2#issue-3580278275)**
 
 ---
 
@@ -81,7 +81,7 @@ Al enviar un reclamo, el sistema debe generar un número único de seguimiento y
 - Guardar el reclamo en estado "Pendiente de Validación"
 - Mostrar instrucciones claras sobre cómo realizar el seguimiento
 
-👉 **[Ver Historia de Usuario completa en Issue #3](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/3)**
+👉 **[Ver Historia de Usuario completa en Issue #3](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/3#issue-3580281297)**
 
 ---
 
@@ -96,7 +96,7 @@ El sistema debe enviar automáticamente un correo electrónico de confirmación 
 - Incluir enlace directo para consultar el estado del reclamo
 - Incluir información de contacto del equipo de soporte
 
-👉 **[Ver Historia de Usuario completa en Issue #4](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/4)**
+👉 **[Ver Historia de Usuario completa en Issue #4](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/4#issue-3580282805)**
 
 ---
 
@@ -111,7 +111,7 @@ El sistema debe permitir registrar reclamos de forma anónima sin proporcionar d
 - No solicitar ni almacenar datos personales
 - Permitir adjuntar evidencias de forma opcional
 
-👉 **[Ver Historia de Usuario completa en Issue #5](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/5)**
+👉 **[Ver Historia de Usuario completa en Issue #5](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/5#issue-3580285861)**
 
 ---
 
@@ -126,7 +126,7 @@ El sistema debe validar todos los datos ingresados en el formulario antes de per
 - Validar tamaño y formato de archivos adjuntos
 - Mostrar mensajes de error claros, específicos y en español
 
-👉 **[Ver Historia de Usuario completa en Issue #6](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/6)**
+👉 **[Ver Historia de Usuario completa en Issue #6](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/6#issue-3580288749)**
 
 ---
 
@@ -169,7 +169,7 @@ Los usuarios registrados deben poder ver todos sus reclamos en un panel personal
 - Permitir filtros por estado y categoría
 - Ordenar por fecha de registro (más recientes primero)
 
-👉 **[Ver Historia de Usuario completa en Issue #7](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/7)**
+👉 **[Ver Historia de Usuario completa en Issue #7](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/7#issue-3580291021)**
 
 ---
 
@@ -184,7 +184,7 @@ Cualquier usuario (sin autenticación) debe poder consultar el estado de un recl
 - Mostrar mensaje de error claro si el número no existe
 - No requerir inicio de sesión
 
-👉 **[Ver Historia de Usuario completa en Issue #8](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/8)**
+👉 **[Ver Historia de Usuario completa en Issue #8](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/8#issue-3580292627)**
 
 ---
 
@@ -199,7 +199,7 @@ El sistema debe mostrar toda la información detallada de un reclamo cuando el u
 - Mostrar historial completo de cambios de estado
 - Mostrar comentarios del agente (si hay)
 
-👉 **[Ver Historia de Usuario completa en Issue #9](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/9)**
+👉 **[Ver Historia de Usuario completa en Issue #9](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/9#issue-3580294188)**
 
 ---
 
@@ -214,7 +214,7 @@ Los usuarios deben poder buscar y filtrar sus reclamos por diferentes criterios.
 - Búsqueda por número de reclamo
 - Búsqueda por palabras clave en la descripción
 
-👉 **[Ver Historia de Usuario completa en Issue #10](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/10)**
+👉 **[Ver Historia de Usuario completa en Issue #10](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/10#issue-3580297349)**
 
 ---
 
@@ -260,7 +260,7 @@ Los agentes deben tener un panel para revisar y validar reclamos pendientes.
 - Permitir ver detalle completo antes de tomar decisión
 - Ordenar por fecha de registro (más antiguos primero)
 
-👉 **[Ver Historia de Usuario completa en Issue #11](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/11)**
+👉 **[Ver Historia de Usuario completa en Issue #11](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/11#issue-3580300185)**
 
 ---
 
@@ -275,7 +275,7 @@ Los agentes deben poder aprobar o rechazar reclamos pendientes de validación.
 - Registrar acción en historial de trazabilidad con fecha, hora y usuario
 - Enviar notificación automática al usuario
 
-👉 **[Ver Historia de Usuario completa en Issue #12](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/12)**
+👉 **[Ver Historia de Usuario completa en Issue #12](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/12#issue-3580301214)**
 
 ---
 
@@ -290,7 +290,7 @@ Los administradores y agentes deben poder asignar reclamos a agentes específico
 - Registrar asignación en historial de trazabilidad
 - Notificar al agente asignado por email y alerta interna
 
-👉 **[Ver Historia de Usuario completa en Issue #13](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/13)**
+👉 **[Ver Historia de Usuario completa en Issue #13](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/13#issue-3580303470)**
 
 ---
 
@@ -305,7 +305,7 @@ Los agentes deben poder actualizar el estado de los reclamos asignados a ellos.
 - Registrar cambio en historial de trazabilidad
 - Enviar notificación automática al usuario
 
-👉 **[Ver Historia de Usuario completa en Issue #14](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/14)**
+👉 **[Ver Historia de Usuario completa en Issue #14](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/14#issue-3580304733)**
 
 ---
 
@@ -320,7 +320,7 @@ Los agentes deben poder agregar comentarios internos o visibles para el usuario 
 - Permitir múltiples comentarios por reclamo
 - Notificar al usuario solo si el comentario es visible
 
-👉 **[Ver Historia de Usuario completa en Issue #15](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/15)**
+👉 **[Ver Historia de Usuario completa en Issue #15](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/15#issue-3580306844)**
 
 ---
 
@@ -358,7 +358,7 @@ Los administradores deben poder crear nuevos usuarios del sistema y asignarles r
 - Opción de generar contraseña temporal automática
 - Enviar email con credenciales al nuevo usuario
 
-👉 **[Ver Historia de Usuario completa en Issue #16](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/16)**
+👉 **[Ver Historia de Usuario completa en Issue #16](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/16#issue-3580309219)**
 
 ---
 
@@ -373,7 +373,7 @@ Los administradores deben poder editar la información de los usuarios existente
 - Registrar cambios en log de auditoría
 - Notificar al usuario si se cambia su rol
 
-👉 **[Ver Historia de Usuario completa en Issue #17](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/17)**
+👉 **[Ver Historia de Usuario completa en Issue #17](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/17#issue-3580310492)**
 
 ---
 
@@ -388,7 +388,7 @@ Los administradores deben poder activar o desactivar cuentas de usuario.
 - Permitir reactivar usuarios desactivados
 - Registrar cambio de estado en log de auditoría
 
-👉 **[Ver Historia de Usuario completa en Issue #18](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/18)**
+👉 **[Ver Historia de Usuario completa en Issue #18](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/18#issue-3580311638)**
 
 ---
 
@@ -403,7 +403,7 @@ Los administradores deben poder ver una lista de todos los usuarios y buscar usu
 - Búsqueda por nombre o correo electrónico
 - Paginación si hay más de 20 usuarios
 
-👉 **[Ver Historia de Usuario completa en Issue #19](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/19)**
+👉 **[Ver Historia de Usuario completa en Issue #19](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/19#issue-3580314667)**
 
 ---
 
@@ -446,7 +446,7 @@ El sistema debe enviar notificaciones automáticas por email cuando ocurran even
 - Enviar email al agregar un comentario visible para el usuario
 - Enviar email al cerrar el reclamo
 
-👉 **[Ver Historia de Usuario completa en Issue #20](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/20)**
+👉 **[Ver Historia de Usuario completa en Issue #20](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/20#issue-3580315726)**
 
 ---
 
@@ -461,7 +461,7 @@ Los usuarios autenticados deben ver alertas dentro del sistema cuando haya actua
 - Marcar como leída automáticamente al hacer clic
 - Enlace a "Ver todas las notificaciones"
 
-👉 **[Ver Historia de Usuario completa en Issue #21](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/21)**
+👉 **[Ver Historia de Usuario completa en Issue #21](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/21#issue-3580317318)**
 
 ---
 
@@ -476,7 +476,7 @@ Los usuarios deben tener una página dedicada para ver todas sus notificaciones 
 - Ordenar por fecha (más recientes primero)
 - Botón "Marcar todas como leídas"
 
-👉 **[Ver Historia de Usuario completa en Issue #22](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/22)**
+👉 **[Ver Historia de Usuario completa en Issue #22](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/22#issue-3580318258)**
 
 ---
 
@@ -513,7 +513,7 @@ Los administradores deben poder generar reportes con estadísticas y métricas d
 - Tabla de datos detallados
 - Botón "Generar Reporte"
 
-👉 **[Ver Historia de Usuario completa en Issue #23](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/23)**
+👉 **[Ver Historia de Usuario completa en Issue #23](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/23#issue-3580319376)**
 
 ---
 
@@ -528,7 +528,7 @@ Los administradores deben poder exportar los reportes generados a formato PDF.
 - Incluir fecha de generación y filtros aplicados
 - Descarga automática del archivo PDF
 
-👉 **[Ver Historia de Usuario completa en Issue #24](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/24)**
+👉 **[Ver Historia de Usuario completa en Issue #24](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/24#issue-3580320389)**
 
 ---
 
@@ -543,7 +543,7 @@ Los administradores deben poder exportar los datos de los reportes a formato Exc
 - Formato con encabezados y filtros de Excel
 - Descarga automática del archivo .xlsx
 
-👉 **[Ver Historia de Usuario completa en Issue #25](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/25)**
+👉 **[Ver Historia de Usuario completa en Issue #25](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/25#issue-3580321162)**
 
 ---
 
@@ -558,7 +558,7 @@ Los administradores deben tener un dashboard con métricas y estadísticas en ti
 - Lista de agentes con su carga de trabajo actual
 - Actualización automática cada 5 minutos
 
-👉 **[Ver Historia de Usuario completa en Issue #26](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/26)**
+👉 **[Ver Historia de Usuario completa en Issue #26](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/26#issue-3580322051)**
 
 ---
 
@@ -593,7 +593,7 @@ El sistema debe registrar y mostrar un historial completo de todas las acciones 
 - Iconos diferenciados por tipo de acción
 - No permitir editar o eliminar registros del historial (inmutabilidad)
 
-👉 **[Ver Historia de Usuario completa en Issue #27](https://github.com/migueltoyarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/27)**
+👉 **[Ver Historia de Usuario completa en Issue #27](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-1SebastianGrandaCordoba/issues/27#issue-3580323240)**
 
 ---
 
