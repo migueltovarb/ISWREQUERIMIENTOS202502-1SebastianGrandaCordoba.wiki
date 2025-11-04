@@ -13,12 +13,6 @@ El siguiente diagrama ilustra la arquitectura de alto nivel del sistema, mostran
 <img width="592" height="417" alt="diagrama_arquitectura_hd" src="https://github.com/user-attachments/assets/12f76016-6a22-4785-a66b-3029082dd9eb" />
 
 
-_Instrucciones para insertar el diagrama:_
-1. _Haz clic en "Edit" en esta página_
-2. _Arrastra y suelta la imagen del diagrama general directamente en el editor_
-3. _La imagen se subirá automáticamente y aparecerá en formato `![nombre](url)`_
-4. _Guarda la página_
-
 ### Componentes Principales
 
 El sistema está compuesto por los siguientes componentes principales:
