@@ -72,6 +72,9 @@ Los administradores y agentes pueden generar reportes estadísticos y analítico
 
 El sistema registra automáticamente todas las acciones realizadas sobre cada reclamo: quién lo creó, quién lo modificó, quién cambió su estado, quién lo asignó, y cuándo ocurrió cada acción. Esta trazabilidad completa permite auditorías y análisis de rendimiento del equipo de soporte.
 
+<img width="1251" height="836" alt="{459B7A83-221B-4463-A85B-D5A77C8C56AE}" src="https://github.com/user-attachments/assets/2d334ba4-36cf-488b-87d0-0b1bfff76b8b" />
+
+
 ## 2.3. Clases de Usuarios y Características
 
 El sistema está diseñado para atender a tres clases principales de usuarios, cada una con características, necesidades y niveles de experiencia diferentes:
