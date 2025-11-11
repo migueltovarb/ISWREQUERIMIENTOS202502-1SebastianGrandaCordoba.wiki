@@ -10,7 +10,8 @@ El sistema opera bajo una arquitectura cliente-servidor, donde los usuarios acce
 
 El siguiente diagrama ilustra la arquitectura de alto nivel del sistema, mostrando los componentes principales y sus interacciones:
 
-<img width="592" height="417" alt="diagrama_arquitectura_hd" src="https://github.com/user-attachments/assets/12f76016-6a22-4785-a66b-3029082dd9eb" />
+<img width="1263" height="695" alt="{AC5C24A6-40FA-48AF-8E63-A24A5B81B38E}" src="https://github.com/user-attachments/assets/82847b2d-8a35-44b3-b509-3ba88279038e" />
+
 
 
 ### Componentes Principales
