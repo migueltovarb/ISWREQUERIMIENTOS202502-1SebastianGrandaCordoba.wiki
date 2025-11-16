@@ -117,23 +117,18 @@ El sistema está diseñado para atender a tres clases principales de usuarios, c
 
 ## 2.4. Entorno Operativo
 
-El sistema está diseñado para operar en el siguiente entorno:
+El sistema será desplegado en un entorno de producción basado en la nube o en servidores locales.
 
-**Plataforma de Despliegue:** Servidor web con sistema operativo Linux (Ubuntu Server 20.04 o superior) o Windows Server 2019 o superior.
+**Entorno de Servidor:**
+*   **Sistema Operativo:** Linux (preferiblemente Ubuntu Server 22.04 LTS).
+*   **Contenedorización:** Docker para asegurar la portabilidad y el despliegue consistente.
+*   **Servidor Web:** Nginx o Apache como proxy inverso para manejar las peticiones HTTP/HTTPS.
+*   **Base de Datos:** PostgreSQL 12+ o MySQL 8.0+.
 
-**Servidor de Aplicaciones:** Python 3.8 o superior con framework Flask o Django para el backend.
+**Entorno de Cliente:**
+*   **Navegadores Web:** Compatible con las últimas versiones de Chrome, Firefox, Safari y Edge.
+*   **Dispositivos:** PC de escritorio, laptops, tablets y smartphones (la interfaz es completamente responsive).
 
-**Base de Datos:** PostgreSQL 12 o superior, o MySQL 8.0 o superior.
-
-**Servidor Web:** Nginx o Apache para servir la aplicación y gestionar las conexiones.
-
-**Navegadores Compatibles:** El sistema es compatible con las versiones recientes (últimas dos versiones) de Google Chrome, Mozilla Firefox, Safari, Microsoft Edge y Opera.
-
-**Dispositivos Cliente:** El sistema debe funcionar correctamente en computadores de escritorio, laptops, tablets y smartphones con resoluciones desde 320px (móviles pequeños) hasta 4K.
-
-**Conectividad:** El sistema requiere conexión a Internet para su funcionamiento. Se recomienda un ancho de banda mínimo de 2 Mbps para una experiencia óptima.
-
-**Servidor SMTP:** Servidor de correo electrónico para envío de notificaciones (puede ser un servicio externo como SendGrid, Mailgun o el servidor SMTP corporativo).
 
 ## 2.5. Restricciones de Diseño e Implementación
 
